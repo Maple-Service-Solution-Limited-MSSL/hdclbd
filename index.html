@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Proposal — Healthcare Digital Patient Experience Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --primary: #1C5852;
+    --primary-light: #24706a;
+    --primary-lighter: #2e8a83;
+    --primary-pale: #e8f4f3;
+    --primary-pale2: #d0ecea;
+    --accent: #c8a96e;
+    --accent-light: #e8d5b0;
+    --bg: #f7faf9;
+    --bg2: #ffffff;
+    --bg3: #f0f6f5;
+    --surface: #ffffff;
+    --surface2: #f7faf9;
+    --border: #ddecea;
+    --text: #0f2b29;
+    --text2: #3a5e5b;
+    --text3: #6b8f8c;
+    --shadow: 0 2px 16px rgba(28,88,82,0.08);
+    --shadow-md: 0 8px 40px rgba(28,88,82,0.12);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --primary: #2e9b93;
+    --primary-light: #38b5ac;
+    --primary-lighter: #50cac1;
+    --primary-pale: #0e2d2b;
+    --primary-pale2: #14403d;
+    --accent: #c8a96e;
+    --accent-light: #4a3b20;
+    --bg: #0a1f1e;
+    --bg2: #0e2826;
+    --bg3: #112d2b;
+    --surface: #132f2d;
+    --surface2: #0e2826;
+    --border: #1e4a47;
+    --text: #e8f4f3;
+    --text2: #a8ccc9;
+    --text3: #6b9e9b;
+    --shadow: 0 2px 16px rgba(0,0,0,0.3);
+    --shadow-md: 0 8px 40px rgba(0,0,0,0.4);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    transition: background 0.3s, color 0.3s;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+  }
+  .brand-icon {
+    width: 36px; height: 36px;
+    background: var(--primary);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-icon svg { width: 20px; height: 20px; fill: white; }
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+  .brand-sub { font-size: 11px; color: var(--text3); font-weight: 500; }
+
+  .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* Tab nav */
+  .tab-nav {
+    display: flex;
+    gap: 4px;
+    background: var(--bg3);
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text3);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(28,88,82,0.25);
+  }
+  .tab-btn:not(.active):hover { color: var(--primary); background: var(--primary-pale); }
+
+  /* Theme toggle */
+  .theme-toggle {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text2);
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .theme-toggle:hover { background: var(--primary-pale); color: var(--primary); }
+  .theme-toggle svg { width: 18px; height: 18px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, var(--primary-lighter) 100%);
+    color: white;
+    padding: 56px 20px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 5vw, 42px);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .hero-tagline {
+    font-size: clamp(14px, 2.5vw, 17px);
+    opacity: 0.85;
+    max-width: 560px;
+    margin: 0 auto 24px;
+  }
+  .hero-meta {
+    display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
+    font-size: 13px; opacity: 0.8;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 960px; margin: 0 auto; padding: 36px 20px 60px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeUp 0.35s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .section-label::before {
+    content: ''; width: 20px; height: 2px;
+    background: var(--accent); border-radius: 2px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    color: var(--text); margin-bottom: 6px;
+  }
+  .section-desc { color: var(--text2); font-size: 15px; margin-bottom: 32px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: var(--shadow-md); }
+  .card-header {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 18px;
+  }
+  .card-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: var(--primary-pale);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--primary);
+    font-size: 20px;
+  }
+  .card-icon svg { width: 22px; height: 22px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px; color: var(--text);
+    margin-bottom: 2px;
+  }
+  .card-subtitle { font-size: 13px; color: var(--text3); }
+
+  /* Feature list */
+  .feature-list { list-style: none; display: grid; gap: 8px; }
+  .feature-list.two-col { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .feature-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 14px; color: var(--text2);
+    padding: 8px 12px;
+    background: var(--bg3);
+    border-radius: var(--radius-sm);
+  }
+  .feature-list li::before {
+    content: '';
+    width: 18px; height: 18px; min-width: 18px;
+    border-radius: 50%;
+    background: var(--primary-pale2);
+    border: 2px solid var(--primary-pale2);
+    display: flex; align-items: center; justify-content: center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C5852' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    background-size: 11px; background-position: center; background-repeat: no-repeat;
+    margin-top: 1px;
+  }
+  [data-theme="dark"] .feature-list li::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e9b93' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  }
+
+  /* Tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag {
+    background: var(--primary-pale);
+    color: var(--primary);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--primary-pale2);
+  }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+
+  /* ── TIMELINE ── */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item {
+    display: flex; gap: 16px;
+    padding-bottom: 24px;
+    position: relative;
+  }
+  .timeline-item:not(:last-child)::before {
+    content: '';
+    position: absolute; left: 19px; top: 40px; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .timeline-dot {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+    flex-shrink: 0; z-index: 1;
+  }
+  .timeline-content { flex: 1; padding-top: 8px; }
+  .timeline-content h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .timeline-content span { font-size: 13px; color: var(--text3); }
+
+  /* ── INVESTMENT ── */
+  .total-card {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .total-label { font-size: 12px; opacity: 0.75; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .total-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 8vw, 54px);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .total-note { font-size: 13px; opacity: 0.7; }
+
+  .milestone-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .milestone-table th {
+    background: var(--primary-pale);
+    color: var(--primary);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .milestone-table th:first-child { border-radius: 8px 0 0 8px; }
+  .milestone-table th:last-child  { border-radius: 0 8px 8px 0; }
+  .milestone-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .milestone-table tr:last-child td { border-bottom: none; }
+  .milestone-table .amount {
+    font-weight: 700; color: var(--primary);
+    font-size: 15px;
+  }
+  .milestone-table .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--primary-pale); color: var(--primary);
+    font-size: 12px; font-weight: 700; margin-right: 8px;
+  }
+
+  /* Tech stack */
+  .tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .tech-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+  }
+  .tech-card-name {
+    font-weight: 700; font-size: 14px;
+    color: var(--primary); margin-bottom: 4px;
+  }
+  .tech-card-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+  /* Why us */
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .why-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .why-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--primary-pale); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .why-label { font-size: 13px; font-weight: 600; color: var(--text); }
+
+  /* Phase 2 */
+  .phase2-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+  .phase2-item {
+    background: var(--surface2);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 13px; color: var(--text2);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .phase2-item::before { content: '○'; color: var(--accent); font-size: 12px; }
+
+  /* Requirement section */
+  .req-group { margin-bottom: 24px; }
+  .req-group-title {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .req-group-title::before { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .req-group-title::after { content: ''; flex: 3; height: 1px; background: var(--border); }
+
+  .req-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    font-size: 14px; color: var(--text2);
+  }
+  .req-item-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0; margin-top: 6px;
+  }
+  .req-required {
+    margin-left: auto; flex-shrink: 0;
+    font-size: 11px; font-weight: 700;
+    background: #fff3e0; color: #e65100;
+    border-radius: 4px; padding: 2px 7px;
+    white-space: nowrap;
+  }
+  [data-theme="dark"] .req-required { background: #3b1a00; color: #ffb74d; }
+
+  .info-box {
+    background: var(--primary-pale);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 16px 18px;
+    font-size: 14px; color: var(--text2);
+    margin-bottom: 20px;
+  }
+  .info-box strong { color: var(--primary); }
+
+  /* ── CLIENT COST BOX ── */
+  .client-cost-box {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: #fff8ee;
+    border: 1.5px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 8px;
+  }
+  [data-theme="dark"] .client-cost-box { background: #2a1f08; }
+  .client-cost-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    color: #b8860b; flex-shrink: 0; margin-top: 2px;
+  }
+  [data-theme="dark"] .client-cost-icon { color: var(--accent); }
+  .client-cost-title { font-weight: 700; font-size: 15px; color: #7a5c00; margin-bottom: 6px; }
+  [data-theme="dark"] .client-cost-title { color: var(--accent); }
+  .client-cost-desc { font-size: 13.5px; color: var(--text2); margin-bottom: 12px; }
+  .client-cost-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cost-tag {
+    background: rgba(200,169,110,0.15);
+    border: 1px solid rgba(200,169,110,0.35);
+    color: #7a5c00;
+    border-radius: 100px; padding: 4px 12px;
+    font-size: 12px; font-weight: 600;
+  }
+  [data-theme="dark"] .cost-tag { color: var(--accent); background: rgba(200,169,110,0.1); }
+
+  /* ── MILESTONE FLOW ── */
+  .milestone-card {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--primary);
+    color: white;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: 0 4px 20px rgba(28,88,82,0.25);
+  }
+  .milestone-card-left { display: flex; align-items: center; gap: 14px; }
+  .milestone-num {
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px; padding: 6px 10px;
+    font-weight: 800; font-size: 13px; letter-spacing: 0.05em;
+  }
+  .milestone-name { font-weight: 700; font-size: 15px; }
+  .milestone-meta { font-size: 12px; opacity: 0.75; margin-top: 2px; }
+  .milestone-amount { font-family: 'DM Serif Display', serif; font-size: 26px; }
+
+  .milestone-flow-line {
+    width: 2px; height: 24px;
+    background: var(--border);
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+
+  /* ── DELIVERABLE BLOCK ── */
+  .deliverable-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .deliverable-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap; gap: 12px;
+  }
+  .deliverable-num {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--primary);
+    color: white; font-weight: 800; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .deliverable-info { flex: 1; min-width: 160px; }
+  .deliverable-title { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--text); }
+  .deliverable-sub { font-size: 13px; color: var(--text3); margin-top: 2px; }
+  .deliverable-badge-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+  .deliverable-price {
+    font-family: 'DM Serif Display', serif; font-size: 22px;
+    color: var(--primary); font-weight: 700;
+  }
+  .deliverable-days {
+    font-size: 12px; color: white; font-weight: 700;
+    background: var(--primary-light); border-radius: 100px;
+    padding: 3px 10px;
+  }
+  .deliverable-body {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    padding: 20px 24px;
+  }
+  .deliverable-col {}
+  .col-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text3); margin-bottom: 10px;
+  }
+  .pay-on-delivery {
+    background: var(--primary-pale);
+    border-top: 1px solid var(--primary-pale2);
+    padding: 12px 24px;
+    font-size: 13.5px; color: var(--primary);
+    font-weight: 500;
+  }
+  .deploy-block { border-color: var(--accent); }
+  .deploy-block .deliverable-num { background: var(--accent); }
+  .deploy-block .deliverable-price { color: var(--accent); }
+  .deploy-block .deliverable-days { background: var(--accent); }
+
+  @media (max-width: 560px) {
+    .deliverable-body { grid-template-columns: 1fr; }
+    .deliverable-header { flex-direction: column; align-items: flex-start; }
+    .deliverable-badge-wrap { flex-direction: row; align-items: center; gap: 10px; }
+    .client-cost-box { flex-direction: column; }
+    .milestone-card { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 24px 20px;
+    text-align: center;
+    font-size: 13px; color: var(--text3);
+  }
+  .footer strong { color: var(--text2); }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .header-inner { gap: 8px; }
+    .tab-btn { padding: 7px 10px; font-size: 12px; }
+    .card { padding: 20px; }
+    .milestone-table th, .milestone-table td { padding: 10px 12px; }
+    .hero { padding: 40px 16px 32px; }
+  }
+  @media (max-width: 420px) {
+    .tab-nav { gap: 2px; }
+    .tab-btn { padding: 6px 8px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── STICKY HEADER ── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.5 7.5H22l-6.5 4.5 2.5 7.5L12 17l-6 4.5 2.5-7.5L2 9.5h7.5z"/></svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title"> Healthcare Diagnostic Center Ltd.</span>
+        <!-- <span class="brand-sub">Healthcare Digital Platform</span> -->
+      </div>
+    </div>
+    <div class="header-right">
+      <nav class="tab-nav" role="tablist">
+        <button class="tab-btn active" role="tab" onclick="switchTab('proposal', this)">Proposal</button>
+        <button class="tab-btn" role="tab" onclick="switchTab('deliverables', this)">Deliverables & Pricing</button>
+        <button class="tab-btn" role="tab" onclick="switchTab('requirements', this)">Requirements</button>
+      </nav>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode" aria-label="Toggle theme">
+        <svg id="icon-sun" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg id="icon-moon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-badge">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+    Website Proposal 2025
+  </div>
+  <h1>Digital Patient Experience Platform</h1>
+  <p class="hero-tagline">A next-generation healthcare website built to earn patient trust, drive appointments, and scale with your growth.</p>
+  <div class="hero-meta">
+    <span>📋 Prepared For: <strong>Healthcare Diagnostic Center Ltd.</strong></span>
+    <span>🏢 By: <strong>Maple Service Solution Ltd.</strong></span>
+  </div>
+</section>
+
+<!-- ── MAIN CONTENT ── -->
+<main class="main">
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- TAB 1: PROPOSAL -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div id="tab-proposal" class="tab-panel active">
+
+    <!-- Intro -->
+    <div class="card">
+      <div class="section-label">Overview</div>
+      <h2 class="section-title">Turning Your Website Into a 24/7 Digital Front Desk</h2>
+      <p class="section-desc">We are pleased to submit this proposal to design and develop a modern, premium, scalable, and high-performance healthcare website platform that enhances brand trust, improves patient convenience, and drives appointment conversions.</p>
+      <div class="tags">
+        <span class="tag">Premium Responsive Website</span>
+        <span class="tag">Appointment Booking</span>
+        <span class="tag">AI Chatbot</span>
+        <span class="tag">Admin CMS</span>
+        <span class="tag">Report Portal</span>
+        <span class="tag">SEO-Ready</span>
+        <span class="tag">Secure & Scalable</span>
+      </div>
+    </div>
+
+    <!-- Project Scope -->
+    <div class="section-label" style="margin-top:32px">Project Scope</div>
+    <h2 class="section-title">What We Will Build</h2>
+    <p class="section-desc">Five core deliverables that together form a complete digital healthcare experience.</p>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0">
+        <div class="card-header">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <div><div class="card-title">Premium Website</div><div class="card-subtitle">Design & Development</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2)">Fully redesigned, mobile-first website with elegant healthcare branding, fast loading, premium animations, and strong conversion CTAs.</p>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-header">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div><div class="card-title">Appointment Booking</div><div class="card-subtitle">Online Scheduling System</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2)">Patients select department, doctor, date/time, and submit details. Admin is notified instantly with email/SMS confirmation.</p>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-header">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div><div class="card-title">AI Chatbot</div><div class="card-subtitle">24/7 Patient Assistant</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2)">An intelligent assistant that handles service inquiries, doctor suggestions, symptom guidance, and FAQs around the clock.</p>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-header">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+          <div><div class="card-title">CMS / Admin Panel</div><div class="card-subtitle">Content Management</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2)">Simple dashboard to manage doctors, departments, blogs, health packages, appointments, reports and all site content.</p>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-header">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <div><div class="card-title">Report Delivery Portal</div><div class="card-subtitle">Secure Patient Access</div></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2)">Patients search by ID or mobile number to securely view and download PDF reports anytime, anywhere.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Tech Stack -->
+    <div class="section-label">Technology</div>
+    <h2 class="section-title">Core Technology Stack</h2>
+    <p class="section-desc">Modern, battle-tested technologies chosen specifically for healthcare performance, security, and scalability.</p>
+
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-card-name">TypeScript / JavaScript</div>
+        <div class="tech-card-desc">Ensures safer, error-free development with scalable and maintainable code — critical for sensitive healthcare data.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-name">Node.js</div>
+        <div class="tech-card-desc">Delivers fast, real-time performance for appointments, notifications, and high-concurrency patient interactions.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-name">Next.js (Frontend)</div>
+        <div class="tech-card-desc">Provides a fast, SEO-friendly, and responsive patient experience ideal for hospital websites and booking systems.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-name">NestJS (Backend)</div>
+        <div class="tech-card-desc">Structured, secure, and scalable backend — perfect for healthcare APIs and integration with EHR, labs, and billing.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-name">PostgreSQL / MySQL</div>
+        <div class="tech-card-desc">Reliable relational databases ensuring data integrity and efficient management of patient records and reports.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-name">Latest AI APIs</div>
+        <div class="tech-card-desc">Enables 24/7 patient support, smart automation, and improved engagement through AI-powered chat and assistance.</div>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-top:20px">
+      💡 <strong>Future-Ready:</strong> This stack also supports seamless expansion into <strong>iOS and Android mobile applications</strong> with cross-platform consistency.
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Timeline -->
+    <div class="section-label">Schedule</div>
+    <h2 class="section-title">Project Timeline</h2>
+    <p class="section-desc">Estimated total delivery: <strong>30–40 working days</strong></p>
+
+    <div class="card">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">1</div>
+          <div class="timeline-content"><h4>UI/UX Planning</h4><span>7 Days — Wireframes, design system, brand alignment</span></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">2</div>
+          <div class="timeline-content"><h4>Development</h4><span>20 Days — Full-stack implementation of all modules</span></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">3</div>
+          <div class="timeline-content"><h4>Testing & QA</h4><span>7 Days — Cross-device testing, performance, security review</span></div>
+        </div>
+        <div class="timeline-item" style="padding-bottom:0">
+          <div class="timeline-dot">4</div>
+          <div class="timeline-content"><h4>Deployment</h4><span>3 Days — Server setup, go-live, and handover</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Why Us -->
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">What Sets Us Apart</h2>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-icon">🎨</div><div class="why-label">Premium UI/UX Execution</div></div>
+      <div class="why-item"><div class="why-icon">⚡</div><div class="why-label">Fast & Reliable Delivery</div></div>
+      <div class="why-item"><div class="why-icon">🤖</div><div class="why-label">AI Integration Expertise</div></div>
+      <div class="why-item"><div class="why-icon">🤝</div><div class="why-label">Long-Term Support Mindset</div></div>
+      <div class="why-item"><div class="why-icon">📈</div><div class="why-label">Growth-Focused Thinking</div></div>
+      <div class="why-item"><div class="why-icon">🌐</div><div class="why-label">Local Support, Global Standards</div></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Phase 2 -->
+    <div class="section-label">Future Vision</div>
+    <h2 class="section-title">Optional Phase 2 Upgrades</h2>
+    <p class="section-desc">Once the platform is live, these modules can be added as your needs grow.</p>
+    <div class="phase2-grid">
+      <div class="phase2-item">Mobile App</div>
+      <div class="phase2-item">Doctor Dashboard</div>
+      <div class="phase2-item">Patient Portal</div>
+      <div class="phase2-item">WhatsApp Integration</div>
+      <div class="phase2-item">Lab System Integration</div>
+      <div class="phase2-item">Live Queue Management</div>
+      <div class="phase2-item">Multi-Branch System</div>
+      <div class="phase2-item">Marketing Automation</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Closing -->
+    <div class="card" style="border-left: 4px solid var(--accent); background: var(--primary-pale);">
+      <p style="font-size:15px;color:var(--text2);font-style:italic;line-height:1.8;">
+        "We believe your center deserves a digital presence that reflects its real quality, professionalism, and patient care standards. We are ready to help build a platform that patients trust, use, and recommend. We look forward to partnering with you."
+      </p>
+      <p style="margin-top:14px;font-size:14px;font-weight:700;color:var(--primary)">— Maple Service Solution Limited, Uttara, Dhaka, Bangladesh</p>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- TAB 2: DELIVERABLES & PRICING -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div id="tab-deliverables" class="tab-panel">
+
+    <div class="section-label">Scope</div>
+    <h2 class="section-title">Deliverables Details & Pricing</h2>
+    <p class="section-desc">Each deliverable is a standalone milestone. Payment is made upon completion of each phase — so you only pay when you see results.</p>
+
+    <!-- Client Cost Notice -->
+    <div class="client-cost-box">
+      <div class="client-cost-icon">
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div>
+        <div class="client-cost-title">Client-Borne Third-Party Costs</div>
+        <p class="client-cost-desc">The following external services are <strong>not included</strong> in our development fee and must be procured and paid for directly by the client. These are ongoing operational costs that vary based on your usage and chosen providers.</p>
+        <div class="client-cost-tags">
+          <span class="cost-tag">🌐 Domain Name</span>
+          <span class="cost-tag">🖥️ Web Hosting / Server</span>
+          <span class="cost-tag">🤖 AI API (e.g. OpenAI / Gemini)</span>
+          <span class="cost-tag">📱 SMS API / Gateway</span>
+          <span class="cost-tag">📧 Email Service API</span>
+          <span class="cost-tag">🔗 Any Other Third-Party API</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Milestone Overview Bar -->
+    <div class="section-label" style="margin-top:32px">Payment Milestones</div>
+    <h2 class="section-title">Deliverable-by-Deliverable Breakdown</h2>
+    <p class="section-desc">Total project cost: <strong style="color:var(--primary)">৳3,00,000 BDT</strong> — paid in stages as each module is completed and approved.</p>
+
+    <!-- Advance Payment -->
+    <div class="milestone-card advance">
+      <div class="milestone-card-left">
+        <div class="milestone-num">ADV</div>
+        <div>
+          <div class="milestone-name">Advanced Payment</div>
+          <div class="milestone-meta">Before Project Start — Kickoff Fee</div>
+        </div>
+      </div>
+      <div class="milestone-amount">৳1,20,000</div>
+    </div>
+
+    <div class="milestone-flow-line"></div>
+
+    <!-- Phase 1 -->
+    <div class="deliverable-block">
+      <div class="deliverable-header">
+        <div class="deliverable-num">01</div>
+        <div class="deliverable-info">
+          <div class="deliverable-title">Premium Website Design & Development</div>
+          <div class="deliverable-sub">Fully redesigned, mobile-first healthcare website with premium UI/UX</div>
+        </div>
+        <div class="deliverable-badge-wrap">
+          <div class="deliverable-price">৳30,000</div>
+          <div class="deliverable-days">~7 Days</div>
+        </div>
+      </div>
+      <div class="deliverable-body">
+        <div class="deliverable-col">
+          <p class="col-label">Key Pages Included</p>
+          <ul class="feature-list">
+            <li>Home Page</li>
+            <li>About Us</li>
+            <li>Doctors / Specialists</li>
+            <li>Departments</li>
+            <li>Diagnostic Services</li>
+            <li>Health Packages</li>
+            <li>Blog / News</li>
+            <li>Careers</li>
+            <li>Contact Us</li>
+            <li>Emergency / Hotline</li>
+            <li>Appointment Page</li>
+          </ul>
+        </div>
+        <div class="deliverable-col">
+          <p class="col-label">Design Direction</p>
+          <ul class="feature-list">
+            <li>Elegant healthcare branding</li>
+            <li>Mobile-first experience</li>
+            <li>Fast loading performance</li>
+            <li>Premium animation effects</li>
+            <li>Trust-focused visuals</li>
+            <li>Strong conversion CTAs</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pay-on-delivery">✅ Client pays <strong>৳30,000</strong> upon completion &amp; approval of this phase</div>
+    </div>
+
+    <div class="milestone-flow-line"></div>
+
+    <!-- Phase 2 -->
+    <div class="deliverable-block">
+      <div class="deliverable-header">
+        <div class="deliverable-num">02</div>
+        <div class="deliverable-info">
+          <div class="deliverable-title">Online Appointment Booking System</div>
+          <div class="deliverable-sub">Allow patients to book appointments online easily</div>
+        </div>
+        <div class="deliverable-badge-wrap">
+          <div class="deliverable-price">৳30,000</div>
+          <div class="deliverable-days">~5 Days</div>
+        </div>
+      </div>
+      <div class="deliverable-body">
+        <div class="deliverable-col" style="grid-column: 1 / -1">
+          <p class="col-label">Features</p>
+          <ul class="feature-list two-col">
+            <li>Select department</li>
+            <li>Select doctor</li>
+            <li>Choose date &amp; time slot</li>
+            <li>Submit patient details</li>
+            <li>Admin receives booking instantly</li>
+            <li>Email / SMS confirmation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pay-on-delivery">✅ Client pays <strong>৳30,000</strong> upon completion &amp; approval of this phase</div>
+    </div>
+
+    <div class="milestone-flow-line"></div>
+
+    <!-- Phase 3 -->
+    <div class="deliverable-block">
+      <div class="deliverable-header">
+        <div class="deliverable-num">03</div>
+        <div class="deliverable-info">
+          <div class="deliverable-title">AI Patient Assistant Chatbot</div>
+          <div class="deliverable-sub">An intelligent assistant available 24/7 — powered by AI API</div>
+        </div>
+        <div class="deliverable-badge-wrap">
+          <div class="deliverable-price">৳50,000</div>
+          <div class="deliverable-days">~10 Days</div>
+        </div>
+      </div>
+      <div class="deliverable-body">
+        <div class="deliverable-col" style="grid-column: 1 / -1">
+          <p class="col-label">Chatbot Capabilities</p>
+          <ul class="feature-list two-col">
+            <li>Service inquiries</li>
+            <li>Doctor suggestions</li>
+            <li>Symptoms guidance (non-diagnostic)</li>
+            <li>Appointment support</li>
+            <li>Pricing / package information</li>
+            <li>FAQs automation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pay-on-delivery">✅ Client pays <strong>৳50,000</strong> upon completion &amp; approval of this phase</div>
+    </div>
+
+    <div class="milestone-flow-line"></div>
+
+    <!-- Phase 4 & 5 combined block -->
+    <div class="deliverable-block">
+      <div class="deliverable-header">
+        <div class="deliverable-num">04<span style="font-size:10px;opacity:0.7">+05</span></div>
+        <div class="deliverable-info">
+          <div class="deliverable-title">CMS / Admin Panel &amp; Report Delivery Portal</div>
+          <div class="deliverable-sub">Backend dashboard + secure patient report access system</div>
+        </div>
+        <div class="deliverable-badge-wrap">
+          <div class="deliverable-price">৳60,000</div>
+          <div class="deliverable-days">~15 Days</div>
+        </div>
+      </div>
+      <div class="deliverable-body">
+        <div class="deliverable-col">
+          <p class="col-label">CMS / Admin Panel</p>
+          <ul class="feature-list">
+            <li>Doctor profiles management</li>
+            <li>Departments management</li>
+            <li>Blogs &amp; news</li>
+            <li>Health packages</li>
+            <li>Appointments view</li>
+            <li>Uploaded reports</li>
+            <li>All website content</li>
+          </ul>
+        </div>
+        <div class="deliverable-col">
+          <p class="col-label">Report Delivery Portal</p>
+          <ul class="feature-list">
+            <li>Search by Patient ID / Mobile</li>
+            <li>Secure report access</li>
+            <li>Download PDF reports</li>
+            <li>Faster delivery experience</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pay-on-delivery">✅ Client pays <strong>৳60,000</strong> upon completion &amp; approval of this phase</div>
+    </div>
+
+    <div class="milestone-flow-line"></div>
+
+    <!-- Deployment -->
+    <div class="deliverable-block deploy-block">
+      <div class="deliverable-header">
+        <div class="deliverable-num" style="background:var(--accent);color:#fff">🚀</div>
+        <div class="deliverable-info">
+          <div class="deliverable-title">Deployment &amp; Go-Live</div>
+          <div class="deliverable-sub">Server setup, final testing, domain configuration &amp; launch</div>
+        </div>
+        <div class="deliverable-badge-wrap">
+          <div class="deliverable-price">৳10,000</div>
+          <div class="deliverable-days">2–3 Days</div>
+        </div>
+      </div>
+      <div class="pay-on-delivery" style="background:rgba(200,169,110,0.12);border-color:var(--accent);color:var(--text2)">
+        🎉 Final payment of <strong>৳10,000</strong> upon successful live deployment — Project Complete!
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Total Summary -->
+    <div class="total-card">
+      <div class="total-label">Total Project Investment</div>
+      <div class="total-amount">৳3,00,000</div>
+      <div class="total-note">BDT Only — Paid in milestones as each phase is completed</div>
+    </div>
+
+    <!-- Summary Table -->
+    <div class="card">
+      <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:16px">Complete Payment Schedule</p>
+      <div style="overflow-x:auto">
+        <table class="milestone-table">
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>Deliverable</th>
+              <th>Duration</th>
+              <th style="text-align:right">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:var(--primary-pale)">
+              <td><span class="step-num">ADV</span>Advanced</td>
+              <td style="color:var(--text3)">Before Project Start — Kickoff</td>
+              <td style="color:var(--text3)">—</td>
+              <td class="amount" style="text-align:right">৳1,20,000</td>
+            </tr>
+            <tr>
+              <td><span class="step-num">01</span>Phase 1</td>
+              <td style="color:var(--text3)">Website Design &amp; Development</td>
+              <td style="color:var(--text3)">~7 days</td>
+              <td class="amount" style="text-align:right">৳30,000</td>
+            </tr>
+            <tr>
+              <td><span class="step-num">02</span>Phase 2</td>
+              <td style="color:var(--text3)">Appointment Booking System</td>
+              <td style="color:var(--text3)">~5 days</td>
+              <td class="amount" style="text-align:right">৳30,000</td>
+            </tr>
+            <tr>
+              <td><span class="step-num">03</span>Phase 3</td>
+              <td style="color:var(--text3)">AI Patient Chatbot</td>
+              <td style="color:var(--text3)">~10 days</td>
+              <td class="amount" style="text-align:right">৳50,000</td>
+            </tr>
+            <tr>
+              <td><span class="step-num">04</span>Phase 4+5</td>
+              <td style="color:var(--text3)">CMS Panel + Report Portal</td>
+              <td style="color:var(--text3)">~15 days</td>
+              <td class="amount" style="text-align:right">৳60,000</td>
+            </tr>
+            <tr>
+              <td><span class="step-num">🚀</span>Deploy</td>
+              <td style="color:var(--text3)">Deployment &amp; Go-Live</td>
+              <td style="color:var(--text3)">2–3 days</td>
+              <td class="amount" style="text-align:right">৳10,000</td>
+            </tr>
+            <tr style="border-top:2px solid var(--primary)">
+              <td colspan="3" style="font-weight:700;font-size:15px;color:var(--text)">Total</td>
+              <td class="amount" style="text-align:right;font-size:18px">৳3,00,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:14px;padding:12px 14px;background:var(--bg3);border-radius:var(--radius-sm);font-size:13px;color:var(--text3)">
+        ⚠️ <strong style="color:var(--text2)">Note:</strong> Third-party costs (Domain, Hosting, AI API, SMS API, Email API) are <strong style="color:var(--text2)">not included</strong> in this amount and are borne by the client separately.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- TAB 3: REQUIREMENTS -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div id="tab-requirements" class="tab-panel">
+
+    <div class="section-label">Requirements</div>
+    <h2 class="section-title">What We Need From You</h2>
+    <p class="section-desc">To begin development and deliver the best possible platform, we require the following assets, credentials, and content from your team.</p>
+
+    <div class="info-box">
+      <strong>⚠️ Note:</strong> The sooner we receive these materials, the faster we can begin. Missing content will cause delays. Please have these ready before project kickoff.
+    </div>
+
+    <!-- Technical Access -->
+    <div class="req-group">
+      <div class="req-group-title">Technical Access</div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Domain name access / login credentials<span class="req-required">Required</span></div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Hosting account access or server details<span class="req-required">Required</span></div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>AI API key (for chatbot integration)<span class="req-required">Required</span></div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>SMS API / gateway credentials<span class="req-required">Required</span></div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Business email address for system notifications<span class="req-required">Required</span></div></div>
+    </div>
+
+    <!-- Website Content -->
+    <div class="req-group">
+      <div class="req-group-title">Website Content</div>
+      <div class="req-item"><div class="req-item-dot"></div><div>About Us page content (history, mission, values)</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Departments list with descriptions</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Diagnostic services list with details</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Health packages with pricing and details</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Blog / News articles (if available)</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Careers / job openings (if applicable)</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Contact information (address, phone, email, map location)</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Emergency / Hotline number(s)</div></div>
+    </div>
+
+    <!-- Doctor Profiles -->
+    <div class="req-group">
+      <div class="req-group-title">Doctor & Specialist Profiles</div>
+      <div class="info-box">
+        <strong>For the Website:</strong> Name, photo, designation, specialty, qualifications, and a short biography for each doctor.
+      </div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Full doctor list with names and specialties<span class="req-required">Required</span></div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Professional photos of each doctor</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Degrees, qualifications, and certifications</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Short biography or professional summary</div></div>
+    </div>
+
+    <!-- AI Chatbot Data -->
+    <div class="req-group">
+      <div class="req-group-title">AI Chatbot Data</div>
+      <div class="info-box">
+        <strong>For the Chatbot to work correctly</strong>, we need detailed, structured information that patients are likely to ask about. The more complete the data, the smarter the assistant.
+      </div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Full doctor profiles — schedule, availability, consultation timing<span class="req-required">Required</span></div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Consultation fees and pricing per doctor or department<span class="req-required">Required</span></div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Complete list of treatments and services offered</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Diagnostic test catalog with prices</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Symptom-to-department guidance (which dept for which symptoms)</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Frequently Asked Questions (FAQs)</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Health package details for chatbot reference</div></div>
+      <div class="req-item"><div class="req-item-dot"></div><div>Appointment booking instructions and policies</div></div>
+    </div>
+
+    <!-- Summary Checklist -->
+    <div class="card" style="background:var(--primary-pale); border-color: var(--primary-pale2);">
+      <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--primary);margin-bottom:14px">✅ Quick Checklist Summary</p>
+      <ul class="feature-list">
+        <li>Domain & Hosting access</li>
+        <li>AI API key</li>
+        <li>SMS API credentials</li>
+        <li>Business email</li>
+        <li>Doctor list + profiles + photos</li>
+        <li>About Us & all page content</li>
+        <li>Services, departments, packages</li>
+        <li>Doctor schedules, fees, availability</li>
+        <li>FAQ list for AI chatbot</li>
+        <li>Contact & emergency info</li>
+      </ul>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <p><strong>Maple Service Solution Limited</strong> · Uttara, Dhaka, Bangladesh</p>
+  <p style="margin-top:4px">Prepared for: Healthcare Diagnostic Center Ltd. · 2025</p>
+</footer>
+
+<script>
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('icon-sun').style.display = isDark ? 'block' : 'none';
+    document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
+  }
+
+  // Detect system preference
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('icon-sun').style.display = 'none';
+    document.getElementById('icon-moon').style.display = 'block';
+  }
+</script>
+</body>
+</html>
